@@ -39,7 +39,9 @@ obj-$(CONFIG_MTK_IRRX) += irrx/
 
 obj-$(CONFIG_NFC_CHIP_SUPPORT) += nfc/
 
-obj-$(CONFIG_MTK_COMBO) += connectivity/
+ifneq ($(CONFIG_MTK_COMBO),)
+obj-y += connectivity/
+endif
 obj-$(CONFIG_MTK_BTIF) += btif/
 obj-$(CONFIG_MTK_CONN_MD) += conn_md/
 

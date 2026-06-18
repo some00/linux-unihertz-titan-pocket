@@ -40,10 +40,14 @@ endif
     $(MODULE_NAME)-objs += common/wmt_build_in_adapter.o
 
 
-    # Do build-in for Makefile checking
-    export CONFIG_WLAN_DRV_BUILD_IN=y
+    # Only force in-tree build of the vendor sub-modules when CONFIG_MTK_COMBO=y.
+    # When =m we leave CONFIG_WLAN_DRV_BUILD_IN unset so the vendor Makefiles
+    # take their obj-m branch and produce .ko's during `make modules`.
+    ifeq ($(CONFIG_MTK_COMBO),y)
+        export CONFIG_WLAN_DRV_BUILD_IN=y
+    endif
 
-    ifeq ($(CONFIG_WLAN_DRV_BUILD_IN),y)
+    ifneq ($(CONFIG_MTK_COMBO),)
         $(info $$CONFIG_MTK_COMBO_CHIP is [${CONFIG_MTK_COMBO_CHIP}])
         MTK_PLATFORM_ID := $(patsubst CONSYS_%,%,$(subst ",,$(CONFIG_MTK_COMBO_CHIP)))
         $(info MTK_PLATFORM_ID is [${MTK_PLATFORM_ID}])
@@ -110,9 +114,11 @@ endif
             export WIFI_IP_SET=1
         endif
 
-        # Do build-in for xxx.c checking
-        subdir-ccflags-y += -D MTK_WCN_REMOVE_KERNEL_MODULE
-        subdir-ccflags-y += -D MTK_WCN_BUILT_IN_DRIVER
+        # These two flags only apply when the drivers are linked into vmlinux.
+        ifeq ($(CONFIG_MTK_COMBO),y)
+            subdir-ccflags-y += -D MTK_WCN_REMOVE_KERNEL_MODULE
+            subdir-ccflags-y += -D MTK_WCN_BUILT_IN_DRIVER
+        endif
         obj-y += wmt_drv/
         obj-y += wmt_chrdev_wifi/
         obj-y += wlan_drv_gen4m/
