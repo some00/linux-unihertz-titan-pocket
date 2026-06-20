@@ -64,7 +64,7 @@ endif
         endif
 
         PATH_TO_WLAN_CHR_DRV = vendor/mediatek/kernel_modules/connectivity/wlan/adaptor
-        PATH_TO_WLAN_DRV     = vendor/mediatek/kernel_modules/connectivity/wlan/core/gen4m
+        PATH_TO_WLAN_DRV     = vendor/mediatek/kernel_modules/connectivity/wlan/core/gen3
 
         ABS_PATH_TO_WMT_DRV      = $(shell realpath $(srctree)/$(PATH_TO_WMT_DRV))
         ABS_PATH_TO_WLAN_CHR_DRV = $(shell realpath $(srctree)/$(PATH_TO_WLAN_CHR_DRV))
