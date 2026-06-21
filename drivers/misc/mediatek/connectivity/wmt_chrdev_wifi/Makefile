@@ -14,10 +14,11 @@ endif
 # Force build fail on modpost warning
 KBUILD_MODPOST_FAIL_ON_WARNINGS := y
 
+$(info $$(KERNEL_SRC) is [${KERNEL_SRC}])
 ccflags-y += \
     -I$(srctree)/drivers/misc/mediatek/include/mt-plat \
-    -I$(KERNEL_SRC)/../mediatek-modules/connectivity/common/common_main/include \
-    -I$(KERNEL_SRC)/../mediatek-modules/connectivity/common/common_main/linux/include
+    -I$(srctree)/drivers/misc/mediatek/connectivity/wmt_drv/common_main/include \
+    -I$(srctree)/drivers/misc/mediatek/connectivity/wmt_drv/common_main/linux/include
 
 ifeq ($(CONNAC_VER), 2_0)
 ccflags-y += -I$(KERNEL_SRC)/../mediatek-modules/connectivity/conninfra/include
@@ -29,7 +30,7 @@ endif
 
 ifneq ($(CONFIG_MTK_CONNSYS_DEDICATED_LOG_PATH),)
 ccflags-y += -DCONFIG_MTK_CONNSYS_DEDICATED_LOG_PATH
-ccflags-y += -I$(KERNEL_SRC)/../mediatek-modules/connectivity/common/debug_utility
+ccflags-y += -I$(KERNEL_SRC)/../wmt_drv/debug_utility
 ccflags-y += -I$(DRIVER_ROOT)/include
 endif
 
