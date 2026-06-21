@@ -206,6 +206,7 @@ UINT32 gJtagCtrl;
 #define AP2CONN_JTAG_2WIRE_OFFSET 0xF00
 #endif
 
+#if 0
 INT32 mtk_wcn_consys_jtag_set_for_mcu(VOID)
 {
 #if CONSYS_ENALBE_SET_JTAG
@@ -353,13 +354,16 @@ error:
 
 	return ret;
 }
+#endif
 
+#if 0
 UINT32 mtk_wcn_consys_jtag_flag_ctrl(UINT32 en)
 {
 	WMT_PLAT_PR_INFO("%s jtag set for MCU\n", en ? "enable" : "disable");
 	gJtagCtrl = en;
 	return 0;
 }
+#endif
 
 static INT32 consys_clk_get_from_dts(struct platform_device *pdev)
 {
@@ -1036,10 +1040,12 @@ static P_CONSYS_EMI_ADDR_INFO consys_soc_get_emi_phy_add(VOID)
 	return &mtk_wcn_emi_addr_info;
 }
 
+#if 0
 P_WMT_CONSYS_IC_OPS mtk_wcn_get_consys_ic_ops(VOID)
 {
 	return &consys_ic_ops;
 }
+#endif
 
 static INT32 consys_emi_coredump_remapping(UINT8 __iomem **addr, UINT32 enable)
 {
