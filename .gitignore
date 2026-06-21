@@ -125,3 +125,7 @@ all.config
 
 # fetched Android config fragments
 kernel/configs/android-*.cfg
+
+# binaries not compatible with musl
+scripts/dtc/dtc_overlay
+tools/build/cpio
