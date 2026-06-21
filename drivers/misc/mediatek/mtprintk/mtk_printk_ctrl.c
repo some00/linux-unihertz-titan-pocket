@@ -41,10 +41,6 @@ module_param_named(disable_uart, printk_ctrl, int, 0644);
 
 bool mt_get_uartlog_status(void)
 {
-	if (printk_ctrl == 1)
-		return false;
-	else if ((printk_ctrl == 0) || (printk_ctrl == 2))
-		return true;
 	return true;
 }
 
