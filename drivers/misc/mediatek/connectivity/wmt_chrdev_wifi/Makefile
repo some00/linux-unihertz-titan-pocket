@@ -51,6 +51,7 @@ ccflags-y += -D MTK_WCN_WMT_STP_EXP_SYMBOL_ABSTRACT
 
 ccflags-y += -D CREATE_NODE_DYNAMIC=1
 
+ADAPTOR_MODULE_NAME := wmt_chrdev_wifi
 ifeq ($(CONFIG_WLAN_DRV_BUILD_IN),y)
 obj-y += $(ADAPTOR_MODULE_NAME).o
 else
