@@ -75,8 +75,8 @@ extern int agold_touchpad_resume_suspend(int suspend);
 #define AW9523_COL_MASK         0x7E
 #define AW9523_ALL_RELEASED     0xFF
 #define AW9523_SCAN_DELAY_NS    1500000
-#define AW9523_RESET_GPIO       158
-#define AW9523_IRQ_GPIO_DEFAULT 169
+#define AW9523_RESET_GPIO       178
+#define AW9523_IRQ_GPIO_DEFAULT 0
 #define AW9523_CHIPID_EXPECTED  0x23
 #define AW9523_NUM_COLS         8
 
