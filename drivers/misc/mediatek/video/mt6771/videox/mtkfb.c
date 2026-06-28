@@ -2789,6 +2789,15 @@ static void mtkfb_late_resume(void)
 		return;
 	}
 
+	/*
+	 * primary_display_resume() disables all OVL layers ("show black
+	 * screen") and relies on userspace to repaint. fbdev clients such as
+	 * Xorg fbdev assume DPMS off/on preserves the image and do not re-push
+	 * a frame after unblank, leaving the panel lit but black. Re-show the
+	 * current framebuffer to re-enable the OVL layer.
+	 */
+	mtkfb_pan_display_impl(&mtkfb_fbi->var, mtkfb_fbi);
+
 	DISPMSG("[FB Driver] leave late_resume\n");
 
 }
