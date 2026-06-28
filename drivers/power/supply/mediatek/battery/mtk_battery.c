@@ -277,7 +277,14 @@ bool is_recovery_mode(void)
 		return false;
 
 	bm_debug("mtk_battery boot mode =%d\n", boot_mode);
-	if (boot_mode == RECOVERY_BOOT) {
+	/*
+	 * On postmarketOS there is no userspace MTK fuel-gauge daemon to drive
+	 * the FG v30 algorithm, so in NORMAL_BOOT the gauge never produces a
+	 * State-of-Charge and CAPACITY stays -1. Treat NORMAL_BOOT like
+	 * RECOVERY_BOOT so the in-kernel coulomb-counter/OCV gauge runs and
+	 * populates ui_soc (BAT_CAPACITY) without any daemon.
+	 */
+	if (boot_mode == RECOVERY_BOOT || boot_mode == NORMAL_BOOT) {
 		gm.log_level = BMLOG_DEBUG_LEVEL;
 		fg_cust_data.daemon_log_level = BMLOG_DEBUG_LEVEL;
 		return true;
